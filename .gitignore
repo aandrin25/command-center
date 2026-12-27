@@ -1,0 +1,4 @@
+# Personal data never goes in this repository
+command-center-data*.json
+command-center-backup*.json
+*.ics
