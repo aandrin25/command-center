@@ -136,6 +136,27 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .tile{min-height:clamp(120px,34vw,150px)}
 @media (max-width:360px){.tiles{gap:8px}.tile{padding:13px}.tile b{font-size:17px}.tl-row{grid-template-columns:44px 32px minmax(0,1fr)}.tl-free{padding-left:84px}}
 @media (orientation:landscape) and (max-height:500px){nav a{font-size:0;gap:0;min-height:44px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}}
+/* iPhone Duo (v2): outer 5.4-inch screen uses the phone layout above; the 7.6-inch
+   folding inner screen, open or in split view, gets the wider layout below. */
+.pl-wrap{display:flex;flex-direction:column}.pl-side{order:-1}
+@media (min-width:600px){
+ main{max-width:980px;padding:0 24px}
+ .band{margin:0 -24px;padding-left:24px;padding-right:24px}
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #home-list,#bills,#budget,#recipes,#pantry,#grocery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pl-wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+ .pl-side{order:0;position:sticky;top:calc(12px + env(safe-area-inset-top))}
+ .pl-side .mon{margin-top:6px}
+ .wk{min-height:68px}.wk b{font-size:22px}
+ .msheet{align-items:center;padding:24px}
+ .panel{max-width:560px;border-radius:24px;max-height:86dvh}
+ nav{left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 24px));bottom:calc(10px + env(safe-area-inset-bottom));border-radius:26px;padding:6px;box-shadow:0 8px 24px rgba(10,4,20,.35)}
+ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+@media (min-width:860px){
+ .tile{min-height:140px}
+ #recipes,#pantry{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 <style>/* Workout log, scoped to #wl */
 #wl{--navy:#0B1F3A; --navy2:#12305A; --teal:#14B8A6; --teal-d:#0F766E; --teal-l:#CCFBF1;
@@ -340,8 +361,10 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
     <div class="wkbar"><button type="button" class="wnav" data-pact="prev" aria-label="Previous week">&#8249;</button><div class="wks" id="pl-week"></div><button type="button" class="wnav" data-pact="next" aria-label="Next week">&#8250;</button></div>
     <div class="pl-prog" id="pl-prog"></div></div>
   <div class="row"><h2>Your day</h2><button type="button" class="btn sm g" data-pact="today" id="pl-today" hidden>Today</button><button type="button" class="btn sm o" data-pact="add">Add</button></div>
-  <h3 class="mon" id="pl-any-h" hidden>Anytime</h3><div id="pl-any"></div>
-  <div class="tl" id="pl-line"></div>
+  <div class="pl-wrap">
+    <div class="pl-main"><div class="tl" id="pl-line"></div></div>
+    <aside class="pl-side"><h3 class="mon" id="pl-any-h" hidden>Anytime</h3><div id="pl-any"></div></aside>
+  </div>
   <p class="note">Appointments, reminders and workouts you log show up here on their day. Tap a circle to tick it off.</p>
 </section>
 

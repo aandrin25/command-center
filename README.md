@@ -87,6 +87,9 @@ and the calendar file were tested in Node. It has not been opened on an iPhone y
 - Editing an appointment keeps its Planner length and done mark.
 - iPhone layout: bigger tap areas on the tab bar and fields, no double-tap zoom,
   sheets sized to the visible screen, smaller-phone and landscape adjustments.
+- iPhone Duo: the 5.4-inch outer screen uses the phone layout; the 7.6-inch folding
+  inner screen (open, or in split view) gets a wider layout: 4 Home tiles, two-column
+  lists, Planner timeline with Anytime beside it, centered forms and a floating tab bar.
 - Offline cache is now `cc-v2`.
 
 ### v1 (2026-12-27)
