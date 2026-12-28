@@ -1,7 +1,8 @@
-# Command center app (v1)
+# Command center app (v2)
 
-Averya's Command center as a home-screen app for iPhone: Home, Money, Appointments,
+Averya's Command center as a home-screen app for iPhone: Home, Planner, Appointments,
 Workouts and Kitchen (Recipes, Pantry, Grocery list), in purple, orange and turquoise.
+The Money tab is turned off for now; its saved data is kept.
 It is a web app that you add to your Home Screen from Safari. It opens full screen
 from its own icon and works offline after the first visit.
 
@@ -11,6 +12,7 @@ from its own icon and works offline after the first visit.
 |---|---|
 | `index.html` | The app itself (same screens as the Claude page version) |
 | `cc-store_v1.js` | Saves everything on the phone (IndexedDB, with a copy in localStorage) |
+| `cc-planner_v2.js` | The Planner tab: a day timeline that shares data with the other tabs |
 | `sw.js` | Keeps the app working offline; bump `VERSION` with each release |
 | `manifest.webmanifest` | App name, colors and icons for the Home Screen |
 | `icons/` | Home Screen icons |
@@ -18,6 +20,23 @@ from its own icon and works offline after the first visit.
 
 Your data file (`command-center-data_v1.json`) is kept separately and is **never**
 put in this folder or online.
+
+## Planner
+
+- A week strip to pick a day, then the day as a timeline: each item has a start
+  time, a length and a color, with the free time between items and a line for now.
+- Items without a start time sit under **Anytime**.
+- Types: **Task**, **Appointment** (saved to the Appointments tab), **Workout**
+  (ticks itself off when you log a workout that day) and **Grocery run** (shows how
+  much is on your grocery list and opens it).
+- Repeats: every day, weekdays or every week, with **Skip this day**.
+- Shared with the other tabs: appointments and reminders show on their day,
+  workouts you log show as done, and Home shows what's left today.
+
+## Get an update on your phone
+
+Open the app from its Home Screen icon while you're online, then close it and open
+it again. Your saved data stays.
 
 ## Where your data lives
 
@@ -58,6 +77,20 @@ Built and checked on a computer without a browser: scripts parse, storage, backu
 and the calendar file were tested in Node. It has not been opened on an iPhone yet.
 
 ## Change log
+
+### v2 (2026-12-28)
+- Added the Planner tab (`cc-planner_v2.js`): week strip, day timeline with free time
+  and a now line, Anytime list, repeats, colors, tick-off, and links to
+  Appointments, Workouts and the Kitchen grocery list.
+- Turned off the Money tab for now (hidden; bills and budget data kept). Home's
+  Bills tile is now Today's plan, and bills no longer show under Coming up.
+- Editing an appointment keeps its Planner length and done mark.
+- iPhone layout: bigger tap areas on the tab bar and fields, no double-tap zoom,
+  sheets sized to the visible screen, smaller-phone and landscape adjustments.
+- iPhone Duo: the 5.4-inch outer screen uses the phone layout; the 7.6-inch folding
+  inner screen (open, or in split view) gets a wider layout: 4 Home tiles, two-column
+  lists, Planner timeline with Anytime beside it, centered forms and a floating tab bar.
+- Offline cache is now `cc-v2`.
 
 ### v1 (2026-12-27)
 - First home-screen version, made from the Claude page version 1798289707-cf5b.

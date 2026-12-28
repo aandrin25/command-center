@@ -1,7 +1,7 @@
-/* Command center app v1 - offline support.
+/* Command center app v2 - offline support.
    Bump VERSION with each release so phones pick up the new files. */
-const VERSION = 'cc-v1';
-const SHELL = ['./', './index.html', './cc-store_v1.js', './manifest.webmanifest',
+const VERSION = 'cc-v2';
+const SHELL = ['./', './index.html', './cc-store_v1.js', './cc-planner_v2.js', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
